@@ -69,6 +69,11 @@ MIT — see [LICENSE](LICENSE).
 
 ## Citation
 
-If you use this software, cite this repository (Zenodo DOI: see "Cite as" on
-the Zenodo record once published). If you use the example waveform data, also
-cite OVDAS-SERNAGEOMIN as the original source of the seismic data.
+If you use this software, cite this repository:
+
+> Morales, S. (2025). *autolocvt*. Zenodo. https://doi.org/10.5281/zenodo.21250179
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21250179.svg)](https://doi.org/10.5281/zenodo.21250179)
+
+If you use the example waveform data, also cite OVDAS-SERNAGEOMIN as the
+original source of the seismic data.
