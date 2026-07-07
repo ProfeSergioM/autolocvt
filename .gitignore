@@ -1,0 +1,34 @@
+# Entorno
+venv/
+__pycache__/
+*.pyc
+
+# Variables de entorno propias (nunca el de examples/, que va commiteado)
+.env
+
+# Salidas generadas por el pipeline
+mseed/
+evs/
+obs/
+loc/
+gmt/
+inputs/
+output/
+results/
+resultados/
+*.mseed.tmp
+fname.csv
+phasenet.trigger
+phasenet.done
+
+# Grillas NonLinLoc generadas localmente (regenerables con aux_create_NLL_inputs.py)
+/model/*
+/time/*
+!/model/.gitkeep
+!/time/.gitkeep
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+*.log

@@ -1,0 +1,9 @@
+obspy==1.4.2
+pandas==2.2.3
+numpy==1.26.4
+scipy==1.13.1
+scikit-learn==1.6.1
+matplotlib==3.9.4
+python-dotenv==1.1.0
+tensorflow==2.11.0
+tqdm==4.67.1

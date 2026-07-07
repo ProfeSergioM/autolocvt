@@ -1,0 +1,654 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<FDSNStationXML xmlns="http://www.fdsn.org/xml/station/1" schemaVersion="1.2">
+  <Source>ObsPy 1.4.1</Source>
+  <Module>ObsPy 1.4.1</Module>
+  <ModuleURI>https://www.obspy.org</ModuleURI>
+  <Created>2025-02-04T19:28:59.576780Z</Created>
+  <Network code="TC">
+    <Station code="MRNZ">
+      <Latitude unit="DEGREES">-39.409</Latitude>
+      <Longitude unit="DEGREES">-71.936167</Longitude>
+      <Elevation unit="METERS">2302.0</Elevation>
+      <Site>
+        <Name></Name>
+      </Site>
+      <Channel code="HHZ" locationCode="VV">
+        <Latitude unit="DEGREES">-39.409</Latitude>
+        <Longitude unit="DEGREES">-71.936167</Longitude>
+        <Elevation unit="METERS">2302.0</Elevation>
+        <Depth unit="METERS">0.0</Depth>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>504310292.3353504</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>M/S</Name>
+              <Description>Velocity in Meters per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>COUNTS</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+          <Stage number="1">
+            <PolesZeros>
+              <InputUnits>
+                <Name>M/S</Name>
+                <Description>Velocity in Meters per Second</Description>
+              </InputUnits>
+              <OutputUnits>
+                <Name>V</Name>
+                <Description>Volts</Description>
+              </OutputUnits>
+              <PzTransferFunctionType>LAPLACE (RADIANS/SECOND)</PzTransferFunctionType>
+              <NormalizationFactor>308399.0</NormalizationFactor>
+              <NormalizationFrequency unit="HERTZ">1.0</NormalizationFrequency>
+              <Zero number="0">
+                <Real minusError="0.0" plusError="0.0">0.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.0</Imaginary>
+              </Zero>
+              <Zero number="1">
+                <Real minusError="0.0" plusError="0.0">0.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.0</Imaginary>
+              </Zero>
+              <Zero number="2">
+                <Real minusError="0.0" plusError="0.0">-90.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.0</Imaginary>
+              </Zero>
+              <Zero number="3">
+                <Real minusError="0.0" plusError="0.0">-160.7</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.0</Imaginary>
+              </Zero>
+              <Zero number="4">
+                <Real minusError="0.0" plusError="0.0">-3108.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.0</Imaginary>
+              </Zero>
+              <Pole number="0">
+                <Real minusError="0.0" plusError="0.0">-0.03852</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.03658</Imaginary>
+              </Pole>
+              <Pole number="1">
+                <Real minusError="0.0" plusError="0.0">-0.03852</Real>
+                <Imaginary minusError="0.0" plusError="0.0">-0.03658</Imaginary>
+              </Pole>
+              <Pole number="2">
+                <Real minusError="0.0" plusError="0.0">-178.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.0</Imaginary>
+              </Pole>
+              <Pole number="3">
+                <Real minusError="0.0" plusError="0.0">-135.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">160.0</Imaginary>
+              </Pole>
+              <Pole number="4">
+                <Real minusError="0.0" plusError="0.0">-135.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">-160.0</Imaginary>
+              </Pole>
+              <Pole number="5">
+                <Real minusError="0.0" plusError="0.0">-671.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">1154.0</Imaginary>
+              </Pole>
+              <Pole number="6">
+                <Real minusError="0.0" plusError="0.0">-671.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">-1154.0</Imaginary>
+              </Pole>
+            </PolesZeros>
+            <StageGain>
+              <Value>1201.0</Value>
+              <Frequency>1.0</Frequency>
+            </StageGain>
+          </Stage>
+          <Stage number="2">
+            <StageGain>
+              <Value>1.0</Value>
+              <Frequency>0.05</Frequency>
+            </StageGain>
+          </Stage>
+          <Stage number="3">
+            <Coefficients>
+              <InputUnits>
+                <Name>V</Name>
+                <Description>Volts</Description>
+              </InputUnits>
+              <OutputUnits>
+                <Name>COUNTS</Name>
+                <Description>Digital Counts</Description>
+              </OutputUnits>
+              <CfTransferFunctionType>DIGITAL</CfTransferFunctionType>
+              <Numerator>1.0</Numerator>
+            </Coefficients>
+            <Decimation>
+              <InputSampleRate unit="HERTZ">100.0</InputSampleRate>
+              <Factor>1</Factor>
+              <Offset>0</Offset>
+              <Delay>0.0</Delay>
+              <Correction>0.0</Correction>
+            </Decimation>
+            <StageGain>
+              <Value>419430.0</Value>
+              <Frequency>0.05</Frequency>
+            </StageGain>
+          </Stage>
+          <Stage number="4">
+            <Coefficients>
+              <InputUnits>
+                <Name>COUNTS</Name>
+                <Description>Digital Counts</Description>
+              </InputUnits>
+              <OutputUnits>
+                <Name>COUNTS</Name>
+                <Description>Digital Counts</Description>
+              </OutputUnits>
+              <CfTransferFunctionType>DIGITAL</CfTransferFunctionType>
+              <Numerator>1.31549e-11</Numerator>
+              <Numerator>0.000150107</Numerator>
+              <Numerator>0.0133968</Numerator>
+              <Numerator>0.164429</Numerator>
+              <Numerator>0.568809</Numerator>
+              <Numerator>0.517383</Numerator>
+              <Numerator>-0.260836</Numerator>
+              <Numerator>-0.122033</Numerator>
+              <Numerator>0.257181</Numerator>
+              <Numerator>-0.202903</Numerator>
+              <Numerator>0.0707588</Numerator>
+              <Numerator>0.0387967</Numerator>
+              <Numerator>-0.114313</Numerator>
+              <Numerator>0.13548</Numerator>
+              <Numerator>-0.111447</Numerator>
+              <Numerator>0.0670548</Numerator>
+              <Numerator>-0.0192712</Numerator>
+              <Numerator>-0.0209313</Numerator>
+              <Numerator>0.0476806</Numerator>
+              <Numerator>-0.0593383</Numerator>
+              <Numerator>0.0575793</Numerator>
+              <Numerator>-0.0462333</Numerator>
+              <Numerator>0.0297771</Numerator>
+              <Numerator>-0.0124829</Numerator>
+              <Numerator>-0.00236608</Numerator>
+              <Numerator>0.0127882</Numerator>
+              <Numerator>-0.0184698</Numerator>
+              <Numerator>0.0187973</Numerator>
+              <Numerator>-0.0171387</Numerator>
+              <Numerator>0.012782</Numerator>
+              <Numerator>-0.00767579</Numerator>
+              <Numerator>0.00325516</Numerator>
+              <Numerator>-8.94756e-05</Numerator>
+              <Numerator>-0.00177876</Numerator>
+              <Numerator>0.00259604</Numerator>
+              <Numerator>-0.00266617</Numerator>
+              <Numerator>0.0023074</Numerator>
+              <Numerator>-0.00177052</Numerator>
+              <Numerator>0.00121864</Numerator>
+              <Numerator>-0.000746049</Numerator>
+              <Numerator>0.000392175</Numerator>
+              <Numerator>-0.000158366</Numerator>
+              <Numerator>2.4378e-05</Numerator>
+              <Numerator>3.80757e-05</Numerator>
+              <Numerator>-5.61805e-05</Numerator>
+              <Numerator>5.15277e-05</Numerator>
+              <Numerator>-3.85647e-05</Numerator>
+              <Numerator>2.53029e-05</Numerator>
+              <Numerator>-1.51247e-05</Numerator>
+              <Numerator>8.7398e-06</Numerator>
+              <Numerator>-4.64812e-06</Numerator>
+              <Numerator>1.37628e-06</Numerator>
+              <Numerator>7.04206e-07</Numerator>
+              <Numerator>2.24187e-07</Numerator>
+              <Numerator>-1.25103e-06</Numerator>
+              <Numerator>1.06677e-07</Numerator>
+              <Numerator>2.64288e-07</Numerator>
+              <Numerator>3.22664e-07</Numerator>
+              <Numerator>-8.07416e-08</Numerator>
+              <Numerator>-1.09905e-07</Numerator>
+              <Numerator>-3.3252e-08</Numerator>
+              <Numerator>1.38851e-08</Numerator>
+              <Numerator>1.05627e-08</Numerator>
+              <Numerator>2.57791e-09</Numerator>
+              <Numerator>-7.01862e-10</Numerator>
+            </Coefficients>
+            <Decimation>
+              <InputSampleRate unit="HERTZ">100.0</InputSampleRate>
+              <Factor>1</Factor>
+              <Offset>0</Offset>
+              <Delay>0.041607</Delay>
+              <Correction>0.041607</Correction>
+            </Decimation>
+            <StageGain>
+              <Value>1.0</Value>
+              <Frequency>0.05</Frequency>
+            </StageGain>
+          </Stage>
+        </Response>
+      </Channel>
+    </Station>
+    <Station code="MRNN">
+      <Latitude unit="DEGREES">-39.409</Latitude>
+      <Longitude unit="DEGREES">-71.936167</Longitude>
+      <Elevation unit="METERS">2302.0</Elevation>
+      <Site>
+        <Name></Name>
+      </Site>
+      <Channel code="HHN" locationCode="VV">
+        <Latitude unit="DEGREES">-39.409</Latitude>
+        <Longitude unit="DEGREES">-71.936167</Longitude>
+        <Elevation unit="METERS">2302.0</Elevation>
+        <Depth unit="METERS">0.0</Depth>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>504310292.3353504</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>M/S</Name>
+              <Description>Velocity in Meters per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>COUNTS</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+          <Stage number="1">
+            <PolesZeros>
+              <InputUnits>
+                <Name>M/S</Name>
+                <Description>Velocity in Meters per Second</Description>
+              </InputUnits>
+              <OutputUnits>
+                <Name>V</Name>
+                <Description>Volts</Description>
+              </OutputUnits>
+              <PzTransferFunctionType>LAPLACE (RADIANS/SECOND)</PzTransferFunctionType>
+              <NormalizationFactor>308399.0</NormalizationFactor>
+              <NormalizationFrequency unit="HERTZ">1.0</NormalizationFrequency>
+              <Zero number="0">
+                <Real minusError="0.0" plusError="0.0">0.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.0</Imaginary>
+              </Zero>
+              <Zero number="1">
+                <Real minusError="0.0" plusError="0.0">0.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.0</Imaginary>
+              </Zero>
+              <Zero number="2">
+                <Real minusError="0.0" plusError="0.0">-90.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.0</Imaginary>
+              </Zero>
+              <Zero number="3">
+                <Real minusError="0.0" plusError="0.0">-160.7</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.0</Imaginary>
+              </Zero>
+              <Zero number="4">
+                <Real minusError="0.0" plusError="0.0">-3108.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.0</Imaginary>
+              </Zero>
+              <Pole number="0">
+                <Real minusError="0.0" plusError="0.0">-0.03852</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.03658</Imaginary>
+              </Pole>
+              <Pole number="1">
+                <Real minusError="0.0" plusError="0.0">-0.03852</Real>
+                <Imaginary minusError="0.0" plusError="0.0">-0.03658</Imaginary>
+              </Pole>
+              <Pole number="2">
+                <Real minusError="0.0" plusError="0.0">-178.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.0</Imaginary>
+              </Pole>
+              <Pole number="3">
+                <Real minusError="0.0" plusError="0.0">-135.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">160.0</Imaginary>
+              </Pole>
+              <Pole number="4">
+                <Real minusError="0.0" plusError="0.0">-135.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">-160.0</Imaginary>
+              </Pole>
+              <Pole number="5">
+                <Real minusError="0.0" plusError="0.0">-671.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">1154.0</Imaginary>
+              </Pole>
+              <Pole number="6">
+                <Real minusError="0.0" plusError="0.0">-671.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">-1154.0</Imaginary>
+              </Pole>
+            </PolesZeros>
+            <StageGain>
+              <Value>1201.0</Value>
+              <Frequency>1.0</Frequency>
+            </StageGain>
+          </Stage>
+          <Stage number="2">
+            <StageGain>
+              <Value>1.0</Value>
+              <Frequency>0.05</Frequency>
+            </StageGain>
+          </Stage>
+          <Stage number="3">
+            <Coefficients>
+              <InputUnits>
+                <Name>V</Name>
+                <Description>Volts</Description>
+              </InputUnits>
+              <OutputUnits>
+                <Name>COUNTS</Name>
+                <Description>Digital Counts</Description>
+              </OutputUnits>
+              <CfTransferFunctionType>DIGITAL</CfTransferFunctionType>
+              <Numerator>1.0</Numerator>
+            </Coefficients>
+            <Decimation>
+              <InputSampleRate unit="HERTZ">100.0</InputSampleRate>
+              <Factor>1</Factor>
+              <Offset>0</Offset>
+              <Delay>0.0</Delay>
+              <Correction>0.0</Correction>
+            </Decimation>
+            <StageGain>
+              <Value>419430.0</Value>
+              <Frequency>0.05</Frequency>
+            </StageGain>
+          </Stage>
+          <Stage number="4">
+            <Coefficients>
+              <InputUnits>
+                <Name>COUNTS</Name>
+                <Description>Digital Counts</Description>
+              </InputUnits>
+              <OutputUnits>
+                <Name>COUNTS</Name>
+                <Description>Digital Counts</Description>
+              </OutputUnits>
+              <CfTransferFunctionType>DIGITAL</CfTransferFunctionType>
+              <Numerator>1.31549e-11</Numerator>
+              <Numerator>0.000150107</Numerator>
+              <Numerator>0.0133968</Numerator>
+              <Numerator>0.164429</Numerator>
+              <Numerator>0.568809</Numerator>
+              <Numerator>0.517383</Numerator>
+              <Numerator>-0.260836</Numerator>
+              <Numerator>-0.122033</Numerator>
+              <Numerator>0.257181</Numerator>
+              <Numerator>-0.202903</Numerator>
+              <Numerator>0.0707588</Numerator>
+              <Numerator>0.0387967</Numerator>
+              <Numerator>-0.114313</Numerator>
+              <Numerator>0.13548</Numerator>
+              <Numerator>-0.111447</Numerator>
+              <Numerator>0.0670548</Numerator>
+              <Numerator>-0.0192712</Numerator>
+              <Numerator>-0.0209313</Numerator>
+              <Numerator>0.0476806</Numerator>
+              <Numerator>-0.0593383</Numerator>
+              <Numerator>0.0575793</Numerator>
+              <Numerator>-0.0462333</Numerator>
+              <Numerator>0.0297771</Numerator>
+              <Numerator>-0.0124829</Numerator>
+              <Numerator>-0.00236608</Numerator>
+              <Numerator>0.0127882</Numerator>
+              <Numerator>-0.0184698</Numerator>
+              <Numerator>0.0187973</Numerator>
+              <Numerator>-0.0171387</Numerator>
+              <Numerator>0.012782</Numerator>
+              <Numerator>-0.00767579</Numerator>
+              <Numerator>0.00325516</Numerator>
+              <Numerator>-8.94756e-05</Numerator>
+              <Numerator>-0.00177876</Numerator>
+              <Numerator>0.00259604</Numerator>
+              <Numerator>-0.00266617</Numerator>
+              <Numerator>0.0023074</Numerator>
+              <Numerator>-0.00177052</Numerator>
+              <Numerator>0.00121864</Numerator>
+              <Numerator>-0.000746049</Numerator>
+              <Numerator>0.000392175</Numerator>
+              <Numerator>-0.000158366</Numerator>
+              <Numerator>2.4378e-05</Numerator>
+              <Numerator>3.80757e-05</Numerator>
+              <Numerator>-5.61805e-05</Numerator>
+              <Numerator>5.15277e-05</Numerator>
+              <Numerator>-3.85647e-05</Numerator>
+              <Numerator>2.53029e-05</Numerator>
+              <Numerator>-1.51247e-05</Numerator>
+              <Numerator>8.7398e-06</Numerator>
+              <Numerator>-4.64812e-06</Numerator>
+              <Numerator>1.37628e-06</Numerator>
+              <Numerator>7.04206e-07</Numerator>
+              <Numerator>2.24187e-07</Numerator>
+              <Numerator>-1.25103e-06</Numerator>
+              <Numerator>1.06677e-07</Numerator>
+              <Numerator>2.64288e-07</Numerator>
+              <Numerator>3.22664e-07</Numerator>
+              <Numerator>-8.07416e-08</Numerator>
+              <Numerator>-1.09905e-07</Numerator>
+              <Numerator>-3.3252e-08</Numerator>
+              <Numerator>1.38851e-08</Numerator>
+              <Numerator>1.05627e-08</Numerator>
+              <Numerator>2.57791e-09</Numerator>
+              <Numerator>-7.01862e-10</Numerator>
+            </Coefficients>
+            <Decimation>
+              <InputSampleRate unit="HERTZ">100.0</InputSampleRate>
+              <Factor>1</Factor>
+              <Offset>0</Offset>
+              <Delay>0.041607</Delay>
+              <Correction>0.041607</Correction>
+            </Decimation>
+            <StageGain>
+              <Value>1.0</Value>
+              <Frequency>0.05</Frequency>
+            </StageGain>
+          </Stage>
+        </Response>
+      </Channel>
+    </Station>
+    <Station code="MRNE">
+      <Latitude unit="DEGREES">-39.409</Latitude>
+      <Longitude unit="DEGREES">-71.936167</Longitude>
+      <Elevation unit="METERS">2302.0</Elevation>
+      <Site>
+        <Name></Name>
+      </Site>
+      <Channel code="HHE" locationCode="VV">
+        <Latitude unit="DEGREES">-39.409</Latitude>
+        <Longitude unit="DEGREES">-71.936167</Longitude>
+        <Elevation unit="METERS">2302.0</Elevation>
+        <Depth unit="METERS">0.0</Depth>
+        <Response>
+          <InstrumentSensitivity>
+            <Value>504310292.3353504</Value>
+            <Frequency>1.0</Frequency>
+            <InputUnits>
+              <Name>M/S</Name>
+              <Description>Velocity in Meters per Second</Description>
+            </InputUnits>
+            <OutputUnits>
+              <Name>COUNTS</Name>
+              <Description>Digital Counts</Description>
+            </OutputUnits>
+          </InstrumentSensitivity>
+          <Stage number="1">
+            <PolesZeros>
+              <InputUnits>
+                <Name>M/S</Name>
+                <Description>Velocity in Meters per Second</Description>
+              </InputUnits>
+              <OutputUnits>
+                <Name>V</Name>
+                <Description>Volts</Description>
+              </OutputUnits>
+              <PzTransferFunctionType>LAPLACE (RADIANS/SECOND)</PzTransferFunctionType>
+              <NormalizationFactor>308399.0</NormalizationFactor>
+              <NormalizationFrequency unit="HERTZ">1.0</NormalizationFrequency>
+              <Zero number="0">
+                <Real minusError="0.0" plusError="0.0">0.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.0</Imaginary>
+              </Zero>
+              <Zero number="1">
+                <Real minusError="0.0" plusError="0.0">0.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.0</Imaginary>
+              </Zero>
+              <Zero number="2">
+                <Real minusError="0.0" plusError="0.0">-90.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.0</Imaginary>
+              </Zero>
+              <Zero number="3">
+                <Real minusError="0.0" plusError="0.0">-160.7</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.0</Imaginary>
+              </Zero>
+              <Zero number="4">
+                <Real minusError="0.0" plusError="0.0">-3108.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.0</Imaginary>
+              </Zero>
+              <Pole number="0">
+                <Real minusError="0.0" plusError="0.0">-0.03852</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.03658</Imaginary>
+              </Pole>
+              <Pole number="1">
+                <Real minusError="0.0" plusError="0.0">-0.03852</Real>
+                <Imaginary minusError="0.0" plusError="0.0">-0.03658</Imaginary>
+              </Pole>
+              <Pole number="2">
+                <Real minusError="0.0" plusError="0.0">-178.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">0.0</Imaginary>
+              </Pole>
+              <Pole number="3">
+                <Real minusError="0.0" plusError="0.0">-135.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">160.0</Imaginary>
+              </Pole>
+              <Pole number="4">
+                <Real minusError="0.0" plusError="0.0">-135.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">-160.0</Imaginary>
+              </Pole>
+              <Pole number="5">
+                <Real minusError="0.0" plusError="0.0">-671.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">1154.0</Imaginary>
+              </Pole>
+              <Pole number="6">
+                <Real minusError="0.0" plusError="0.0">-671.0</Real>
+                <Imaginary minusError="0.0" plusError="0.0">-1154.0</Imaginary>
+              </Pole>
+            </PolesZeros>
+            <StageGain>
+              <Value>1201.0</Value>
+              <Frequency>1.0</Frequency>
+            </StageGain>
+          </Stage>
+          <Stage number="2">
+            <StageGain>
+              <Value>1.0</Value>
+              <Frequency>0.05</Frequency>
+            </StageGain>
+          </Stage>
+          <Stage number="3">
+            <Coefficients>
+              <InputUnits>
+                <Name>V</Name>
+                <Description>Volts</Description>
+              </InputUnits>
+              <OutputUnits>
+                <Name>COUNTS</Name>
+                <Description>Digital Counts</Description>
+              </OutputUnits>
+              <CfTransferFunctionType>DIGITAL</CfTransferFunctionType>
+              <Numerator>1.0</Numerator>
+            </Coefficients>
+            <Decimation>
+              <InputSampleRate unit="HERTZ">100.0</InputSampleRate>
+              <Factor>1</Factor>
+              <Offset>0</Offset>
+              <Delay>0.0</Delay>
+              <Correction>0.0</Correction>
+            </Decimation>
+            <StageGain>
+              <Value>419430.0</Value>
+              <Frequency>0.05</Frequency>
+            </StageGain>
+          </Stage>
+          <Stage number="4">
+            <Coefficients>
+              <InputUnits>
+                <Name>COUNTS</Name>
+                <Description>Digital Counts</Description>
+              </InputUnits>
+              <OutputUnits>
+                <Name>COUNTS</Name>
+                <Description>Digital Counts</Description>
+              </OutputUnits>
+              <CfTransferFunctionType>DIGITAL</CfTransferFunctionType>
+              <Numerator>1.31549e-11</Numerator>
+              <Numerator>0.000150107</Numerator>
+              <Numerator>0.0133968</Numerator>
+              <Numerator>0.164429</Numerator>
+              <Numerator>0.568809</Numerator>
+              <Numerator>0.517383</Numerator>
+              <Numerator>-0.260836</Numerator>
+              <Numerator>-0.122033</Numerator>
+              <Numerator>0.257181</Numerator>
+              <Numerator>-0.202903</Numerator>
+              <Numerator>0.0707588</Numerator>
+              <Numerator>0.0387967</Numerator>
+              <Numerator>-0.114313</Numerator>
+              <Numerator>0.13548</Numerator>
+              <Numerator>-0.111447</Numerator>
+              <Numerator>0.0670548</Numerator>
+              <Numerator>-0.0192712</Numerator>
+              <Numerator>-0.0209313</Numerator>
+              <Numerator>0.0476806</Numerator>
+              <Numerator>-0.0593383</Numerator>
+              <Numerator>0.0575793</Numerator>
+              <Numerator>-0.0462333</Numerator>
+              <Numerator>0.0297771</Numerator>
+              <Numerator>-0.0124829</Numerator>
+              <Numerator>-0.00236608</Numerator>
+              <Numerator>0.0127882</Numerator>
+              <Numerator>-0.0184698</Numerator>
+              <Numerator>0.0187973</Numerator>
+              <Numerator>-0.0171387</Numerator>
+              <Numerator>0.012782</Numerator>
+              <Numerator>-0.00767579</Numerator>
+              <Numerator>0.00325516</Numerator>
+              <Numerator>-8.94756e-05</Numerator>
+              <Numerator>-0.00177876</Numerator>
+              <Numerator>0.00259604</Numerator>
+              <Numerator>-0.00266617</Numerator>
+              <Numerator>0.0023074</Numerator>
+              <Numerator>-0.00177052</Numerator>
+              <Numerator>0.00121864</Numerator>
+              <Numerator>-0.000746049</Numerator>
+              <Numerator>0.000392175</Numerator>
+              <Numerator>-0.000158366</Numerator>
+              <Numerator>2.4378e-05</Numerator>
+              <Numerator>3.80757e-05</Numerator>
+              <Numerator>-5.61805e-05</Numerator>
+              <Numerator>5.15277e-05</Numerator>
+              <Numerator>-3.85647e-05</Numerator>
+              <Numerator>2.53029e-05</Numerator>
+              <Numerator>-1.51247e-05</Numerator>
+              <Numerator>8.7398e-06</Numerator>
+              <Numerator>-4.64812e-06</Numerator>
+              <Numerator>1.37628e-06</Numerator>
+              <Numerator>7.04206e-07</Numerator>
+              <Numerator>2.24187e-07</Numerator>
+              <Numerator>-1.25103e-06</Numerator>
+              <Numerator>1.06677e-07</Numerator>
+              <Numerator>2.64288e-07</Numerator>
+              <Numerator>3.22664e-07</Numerator>
+              <Numerator>-8.07416e-08</Numerator>
+              <Numerator>-1.09905e-07</Numerator>
+              <Numerator>-3.3252e-08</Numerator>
+              <Numerator>1.38851e-08</Numerator>
+              <Numerator>1.05627e-08</Numerator>
+              <Numerator>2.57791e-09</Numerator>
+              <Numerator>-7.01862e-10</Numerator>
+            </Coefficients>
+            <Decimation>
+              <InputSampleRate unit="HERTZ">100.0</InputSampleRate>
+              <Factor>1</Factor>
+              <Offset>0</Offset>
+              <Delay>0.041607</Delay>
+              <Correction>0.041607</Correction>
+            </Decimation>
+            <StageGain>
+              <Value>1.0</Value>
+              <Frequency>0.05</Frequency>
+            </StageGain>
+          </Stage>
+        </Response>
+      </Channel>
+    </Station>
+  </Network>
+</FDSNStationXML>

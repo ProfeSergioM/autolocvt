@@ -1,0 +1,13 @@
+Codigo vendorizado (no submodulo) desde:
+  https://github.com/AI4EPS/PhaseNet
+  commit 8b80f67d7a6bccf185a1a7ae31f2736fd04174c2 (2024-11-27)
+
+Se incluyen solo phasenet/ (codigo), model/190703-214543/ (pesos
+pre-entrenados), LICENSE, docs/ y tests/. Se omiten dataset/ y demo/
+(no usados por autolocvt) para reducir el tamano del repositorio.
+
+Vendorizado en vez de usado como submodulo de git para que el
+archivo que genera la integracion GitHub-Zenodo (que no descarga
+contenido de submodulos) quede autocontenido.
+
+Licencia: MIT (ver LICENSE en este directorio).
