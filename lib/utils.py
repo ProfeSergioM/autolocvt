@@ -10,6 +10,7 @@ from datetime import datetime,timedelta
 from obspy.signal.invsim import estimate_magnitude
 import pandas as pd
 import shutil
+from lib.paths import volcano_dir
 
 
 
@@ -108,12 +109,22 @@ def get_freqdom(data,sps=100):
 
 
 def get_eventos(inicio,fin,volcan):
-    save_folder='evs/autoVT_'+volcan
+    save_folder = volcano_dir(volcan, 'evs')
     ininew = datetime.strptime(inicio,'%Y-%m-%dT%H:%M:%S').replace(day=1)
     finnew = datetime.strptime(fin,'%Y-%m-%dT%H:%M:%S').replace(day=1)
     finnew=finnew+timedelta(days=32)
     datelist = (pd.date_range(start=ininew,end=finnew,freq='ME')).values
     folders = [save_folder+'/evs_detect/'+str(x)[:4]+'/'+str(x)[5:7] for x in datelist]
+    # El nombre del .pkl lleva el tiempo del primer pick P del evento
+    # (<volcan>_YYYY-MM-DDTHH-MM-SS.ffffff.pkl, ver clustering.association1):
+    # se usa para descartar sin abrirlos los eventos lejos de la ventana. Sin
+    # esto cada llamada leia TODOS los .pkl del mes (y se llama ~8 veces por
+    # ventana), lo que con enjambres se comia minutos por corrida. El margen
+    # cubre picks P de estaciones lejanas posteriores al primero; el filtro
+    # real por tiempoP de abajo sigue siendo el que decide.
+    margen = timedelta(hours=1)
+    ini_dt = datetime.strptime(inicio,'%Y-%m-%dT%H:%M:%S') - margen
+    fin_dt = datetime.strptime(fin,'%Y-%m-%dT%H:%M:%S') + margen
     evs_result=[]
     fns =[]
     for evpath in folders:
@@ -121,7 +132,26 @@ def get_eventos(inicio,fin,volcan):
             evfile = [f for f in listdir(evpath) if isfile(join(evpath, f))]
             for ev in evfile:
                 if ev.split('_')[0]==volcan:
-                    
+                    try:
+                        t_nombre = datetime.strptime(ev[len(volcan)+1:][:19].replace(' ','T'),
+                                                     '%Y-%m-%dT%H-%M-%S')
+                        if not (ini_dt <= t_nombre <= fin_dt):
+                            continue
+                    except ValueError:
+                        pass  # nombre con otro formato: leerlo igual, como antes
+
+                    # .pkl huerfano: eliminar_waves_antiguos ya borro su
+                    # waveform (el .pkl se conserva DETECTION_RETENTION_DAYS).
+                    # Pasa al reprocesar una ventana vieja: el evento ya se
+                    # proceso y guardo en su momento, y sin waves ninguna etapa
+                    # (searchExtended, searchProximalS, loc1/loc2) puede
+                    # trabajarlo -- antes tiraba FileNotFoundError y abortaba
+                    # la corrida entera. La re-deteccion de esta corrida crea
+                    # su propio .pkl + waves y es la que se procesa.
+                    waves_path = join(evpath.replace('/evs_detect/', '/evs_waves/'), ev[:-4] + '_waves.mseed')
+                    if not isfile(waves_path):
+                        continue
+
                     evdf = pd.read_pickle(evpath+'/'+ev)
                     evdf = evdf[(evdf.tiempoP>inicio)&(evdf.tiempoP<fin)]
                     if len(evdf)>0:
@@ -139,11 +169,23 @@ def get_ev_clusters(df,bandwith):
     labels = ms.labels_    
     return labels+1
 
+RETENTION_MARGIN_HOURS = 6
+
+
 def eliminar_waves_antiguos(ini, volcano):
+    """Borra waves de eventos mas viejos que `ini` (el inicio de la ventana
+    que se acaba de procesar) para no acumular disco.
+
+    El corte nunca es mas reciente que "ahora - RETENTION_MARGIN_HOURS",
+    aunque el `ini` del llamador este mas cerca de ahora (como en tiempo
+    real, donde ini ~= ahora - 10min).
+    """
     from pathlib import Path
     from obspy import UTCDateTime
 
-    folder = Path(f'evs/autoVT_{volcano}/evs_waves')
+    cutoff = min(UTCDateTime(ini), UTCDateTime.now() - RETENTION_MARGIN_HOURS * 3600)
+
+    folder = Path(volcano_dir(volcano, 'evs')) / 'evs_waves'
     if not folder.exists():
         return
     for year_dir in folder.iterdir():
@@ -158,20 +200,16 @@ def eliminar_waves_antiguos(ini, volcano):
                     name = f.name.split('_waves')[0]
                     fecha_str = name.split('_')[1]  # '240102_155925'
                     fecha_evento = UTCDateTime(fecha_str)
-                    if fecha_evento < UTCDateTime(ini):
+                    if fecha_evento < cutoff:
                         f.unlink()  # eliminar archivo
                         print(f"🗑️  Archivo eliminado por antigüedad: {f}")
                 except Exception as e:
                     print(f"⚠️  No se pudo evaluar/eliminar {f.name}: {e}")
 
-def clearMseedFolder(clear_mseed):
+def clearMseedFolder(clear_mseed, volcano):
     if clear_mseed:
-        folder = 'mseed'
-        
-        # Crear la carpeta si no existe
-        if not os.path.exists(folder):
-            os.makedirs(folder)
-        
+        folder = volcano_dir(volcano, 'mseed')
+
         # Limpiar los archivos dentro de la carpeta
         for filename in os.listdir(folder):
             file_path = os.path.join(folder, filename)
@@ -184,7 +222,7 @@ def clearMseedFolder(clear_mseed):
                 
 def removeDuplicates(ini,fin,volcano):
 
-    save_folder='evs/autoVT_'+volcano
+    save_folder = volcano_dir(volcano, 'evs')
     endday = (datetime.strptime(ini,'%Y-%m-%dT%H:%M:%S')).replace(minute=59,second=59,hour=23)
     
     #inicio=prevday.strftime('%Y-%m-%dT%H:%M:%S')

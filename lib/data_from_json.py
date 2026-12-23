@@ -3,7 +3,7 @@
 """
 Created on Tue May  6 11:52:48 2025
 
-@author: sistemas
+@author: Sergio Morales Méndez
 """
 
 import pandas as pd

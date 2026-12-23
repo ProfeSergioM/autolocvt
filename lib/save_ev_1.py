@@ -3,7 +3,7 @@
 """
 Created on Mon Apr 28 09:16:52 2025
 
-@author: sergio.morales
+@author: Sergio Morales Méndez
 """
 import pandas as pd
 import os
@@ -16,11 +16,13 @@ from obspy.core import Stream
 from obspy.signal.trigger import recursive_sta_lta,trigger_onset
 from obspy.core.inventory import read_inventory
 from lib.utils import get_freqdom
+from lib.paths import volcano_dir, volcano_file
+from lib.constants import STA_LTA_STA_SECS, STA_LTA_LTA_SECS, STA_LTA_ON, STA_LTA_OFF
 
 
 def saveEv1(minsta,t_trim_antes,t_trim_desp,post_event_time,volcan,freqMinAmp,freqMaxAmp):
-    save_folder='evs/autoVT_'+volcan
-    picks=pd.read_csv('resultados/4_clusterP.csv')
+    save_folder = volcano_dir(volcan, 'evs')
+    picks=pd.read_csv(volcano_file(volcan, 'resultados', '4_clusterP.csv'))
     for evname in picks.ev_name.unique():
         stas=[]
         df_stas_ev = picks[picks.ev_name==evname]
@@ -28,7 +30,7 @@ def saveEv1(minsta,t_trim_antes,t_trim_desp,post_event_time,volcan,freqMinAmp,fr
             sts=[]
             for index2,row2 in df_stas_ev.iterrows():
                 stacod=row2.file_name[:4]
-                st = read('mseed/'+stacod+'.mseed')
+                st = read(volcano_file(volcan, 'mseed', stacod+'.mseed'))
                 st.filter(freqmin=freqMinAmp,freqmax=freqMaxAmp,type='bandpass')
                 initrim = UTCDateTime(df_stas_ev.phase_time.min()[:-4])-timedelta(seconds=t_trim_antes)
                 fintrim = UTCDateTime(df_stas_ev.phase_time.min()[:-4])+timedelta(seconds=t_trim_desp)
@@ -42,8 +44,8 @@ def saveEv1(minsta,t_trim_antes,t_trim_desp,post_event_time,volcan,freqMinAmp,fr
                 stz = st.select(component='Z')
                 if len(stz)>0:
                     freqdom = get_freqdom(stz) #FRECUENCIA DOMINANTE
-                    cft = recursive_sta_lta(stz.merge()[0].data,1*100,3*100)
-                    detect_onset = trigger_onset(cft,1.6,0.5)
+                    cft = recursive_sta_lta(stz.merge()[0].data,STA_LTA_STA_SECS*100,STA_LTA_LTA_SECS*100)
+                    detect_onset = trigger_onset(cft,STA_LTA_ON,STA_LTA_OFF)
                     if len(detect_onset)>0:
                         detect_end=detect_onset[0][1]
                     else:
@@ -52,15 +54,22 @@ def saveEv1(minsta,t_trim_antes,t_trim_desp,post_event_time,volcan,freqMinAmp,fr
                     sta=stacod
                     sample_end = detect_end*3
                     score=row2.phase_score
-                    if sample_end>=len(stz[0].times('utcdatetime')):
-                        sample_end=len(stz[0].times('utcdatetime'))
-                        
-                        tiempoEnd = (stz[0].times('utcdatetime')[int(sample_end)-1]
-                                        )
+                    # Tiempo de una muestra = starttime + i*delta, lo mismo que
+                    # devolvia times('utcdatetime')[i] pero sin crear un
+                    # UTCDateTime por cada muestra de la traza (era ~77 % del
+                    # tiempo de saveEv1). El indice -1 (detect_end=0) sigue
+                    # siendo la ultima muestra, como al indexar el array.
+                    npts = stz[0].stats.npts
+                    if sample_end>=npts:
+                        sample_end=npts
+                        extra = 0
                     else:
-                        tiempoEnd = (stz[0].times('utcdatetime')[int(sample_end)-1]+
-                                        timedelta(seconds=post_event_time)
-                                        )
+                        extra = post_event_time
+                    i_end = int(sample_end)-1
+                    if i_end < 0:
+                        i_end += npts
+                    tiempoEnd = (stz[0].stats.starttime + i_end*stz[0].stats.delta
+                                 + timedelta(seconds=extra))
                     #agregar amplitud en ums
                     rutainv='invs/'+stacod[1:]+'.xml'
                     amp_HF = np.nan
@@ -111,7 +120,11 @@ def saveEv1(minsta,t_trim_antes,t_trim_desp,post_event_time,volcan,freqMinAmp,fr
                     oldfases=len(old)
                     newfases=len(df_ev)
                     
-                    if newfases>=oldfases:
+                    # Un .pkl viejo sin waves (ya podado por eliminar_waves_antiguos)
+                    # se reemplaza siempre: get_eventos lo ignora, asi que si no se
+                    # pisa el evento re-detectado quedaria invisible.
+                    old_sin_waves = not os.path.isfile(save_folder+'/evs_waves/'+yearev+'/'+monthev+'/'+evname+'_waves.mseed')
+                    if newfases>=oldfases or old_sin_waves:
                         sts.write(save_folder+"/evs_waves/"+yearev+'/'+monthev+'/'+evname+'_waves.mseed')
                         df_ev.to_pickle(save_folder+"/evs_detect/"+yearev+'/'+monthev+'/'+evname+'.pkl')
                 else:

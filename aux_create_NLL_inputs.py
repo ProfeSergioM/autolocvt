@@ -1,34 +1,28 @@
-from lib.create_NLL_inputs import create_vel2grid
-from lib.create_NLL_inputs import create_grid2time
-from dotenv import load_dotenv
+#!/usr/bin/env python3
+"""Builds the NonLinLoc travel-time grids of the volcano set in .env (run once).
+
+Grids are written to data/<volcano>/{model,time}. Run it again after changing
+stations, velocity model, VPVS or grid size.
+"""
 import os
-import pandas as pd
 import subprocess
-#variables comunes para todos los archivos inputs
-load_dotenv(override=True)
-volcan= os.getenv('VOLCANO')
-yNum= os.getenv('YNUM')
-zNum= os.getenv('ZNUM')
-gridSize= os.getenv('GRIDSIZE')
-VpVs = float(os.getenv('VPVS'))
-ro = os.getenv('RO')
-voldfs = pd.read_json('static/volcanes.json')
-voldf = voldfs[voldfs.nombre_db==volcan].iloc[0]
-proximal_stations = os.getenv('PROXIMAL_STATIONS').split(',')
-distal_stations = os.getenv('DISTAL_STATIONS').split(',')
-nllbin = os.getenv('NLLBIN', '')
-if nllbin:
-    os.environ["PATH"] += os.pathsep + nllbin #PATH to NLL bin
+
+from lib.config import load_config
+from lib.create_NLL_inputs import create_grid2time, create_vel2grid
+from lib.paths import volcano_file
 
 
-#%%
-#directorio de salida para los archivos input y de proceso interno de NLL
-os.makedirs('./inputs', exist_ok=True)
-os.makedirs('./model',exist_ok=True)
-os.makedirs('./time',exist_ok=True)
-#crear inputs
-outdir_vel2grid, lasttop = create_vel2grid(voldf, yNum, zNum, gridSize, VpVs, ro) #crear input de Vel2Grid
-create_grid2time(proximal_stations,distal_stations,voldf) #crear input deGrid2Time
-#ejecutar vel2grid y grid2time
-subprocess.run(['Vel2Grid',os.getcwd()+'/inputs/1_Vel2Grid_input_'+volcan])
-subprocess.run(['Grid2Time',os.getcwd()+'/inputs/2_Grid2Time_input_'+volcan])
+def main():
+    volcano, settings = load_config()
+    if settings.nllbin:
+        os.environ['PATH'] += os.pathsep + settings.nllbin
+    create_vel2grid(volcano, volcano.ynum, volcano.znum, volcano.gridsize, volcano.vpvs, volcano.ro)
+    distal = [s for s in volcano.distal_stations.split(',') if s]
+    create_grid2time(volcano.proximal_stations.split(','), distal, volcano)
+    for program, name in (('Vel2Grid', '1_Vel2Grid_input_'), ('Grid2Time', '2_Grid2Time_input_')):
+        subprocess.run([program, os.path.abspath(volcano_file(volcano.nombre_db, 'inputs', name + volcano.nombre_db))],
+                       check=True)
+
+
+if __name__ == '__main__':
+    main()

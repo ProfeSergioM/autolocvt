@@ -16,6 +16,8 @@ import pandas as pd
 from obspy import read, UTCDateTime
 from obspy.core.event import read_events
 
+from lib.paths import volcano_dir, volcano_file
+
 
 def _norm(data):
     m = np.max(np.abs(data))
@@ -25,8 +27,10 @@ def _norm(data):
 # ──────────────────────────────────────────────────────────────────────────────
 # Fig 1: Sismogramas brutos del bloque completo
 # ──────────────────────────────────────────────────────────────────────────────
-def fig_raw_waveforms(ini, fin, volcano, out_dir='figs_bloque'):
-    mseed_files = sorted(f for f in os.listdir('mseed') if f.endswith('.mseed'))
+def fig_raw_waveforms(ini, fin, volcano, out_dir=None):
+    out_dir = out_dir or volcano_dir(volcano, 'figs')
+    mseed_dir = volcano_dir(volcano, 'mseed')
+    mseed_files = sorted(f for f in os.listdir(mseed_dir) if f.endswith('.mseed'))
     if not mseed_files:
         print('[fig] Sin archivos mseed para fig_raw_waveforms.')
         return
@@ -38,7 +42,7 @@ def fig_raw_waveforms(ini, fin, volcano, out_dir='figs_bloque'):
     for fname in mseed_files:
         stacod = fname.replace('.mseed', '')
         try:
-            st = read(f'mseed/{fname}').select(component='Z')
+            st = read(os.path.join(mseed_dir, fname)).select(component='Z')
             if not st:
                 continue
             st.trim(t_ini, t_fin).merge(fill_value=0)
@@ -78,15 +82,18 @@ def fig_raw_waveforms(ini, fin, volcano, out_dir='figs_bloque'):
 # ──────────────────────────────────────────────────────────────────────────────
 # Fig 2: Picks de PhaseNet sobre sismogramas
 # ──────────────────────────────────────────────────────────────────────────────
-def fig_phasenet_picks(ini, fin, estaDfAll, volcano, out_dir='figs_bloque'):
-    if not os.path.isfile('results/picks.csv'):
+def fig_phasenet_picks(ini, fin, estaDfAll, volcano, out_dir=None):
+    out_dir = out_dir or volcano_dir(volcano, 'figs')
+    picks_path = volcano_file(volcano, 'results', 'picks.csv')
+    if not os.path.isfile(picks_path):
         print('[fig] Sin results/picks.csv para fig_phasenet_picks.')
         return
 
-    picks = pd.read_csv('results/picks.csv')
+    picks = pd.read_csv(picks_path)
     picks = picks[picks.phase_index > 1000]
 
-    mseed_files = sorted(f for f in os.listdir('mseed') if f.endswith('.mseed'))
+    mseed_dir = volcano_dir(volcano, 'mseed')
+    mseed_files = sorted(f for f in os.listdir(mseed_dir) if f.endswith('.mseed'))
     if not mseed_files:
         return
 
@@ -99,7 +106,7 @@ def fig_phasenet_picks(ini, fin, estaDfAll, volcano, out_dir='figs_bloque'):
         if stacod not in estaDfAll.cod.values:
             continue
         try:
-            st = read(f'mseed/{fname}').select(component='Z')
+            st = read(os.path.join(mseed_dir, fname)).select(component='Z')
             if not st:
                 continue
             st.trim(t_ini, t_fin).merge(fill_value=0)
@@ -154,13 +161,15 @@ def fig_phasenet_picks(ini, fin, estaDfAll, volcano, out_dir='figs_bloque'):
 # ──────────────────────────────────────────────────────────────────────────────
 # Fig 3: Clustering / asociación de fases P en eventos
 # ──────────────────────────────────────────────────────────────────────────────
-def fig_clustering(volcano, out_dir='figs_bloque'):
-    if not os.path.isfile('resultados/4_clusterP.csv'):
+def fig_clustering(volcano, out_dir=None):
+    out_dir = out_dir or volcano_dir(volcano, 'figs')
+    cluster_path = volcano_file(volcano, 'resultados', '4_clusterP.csv')
+    if not os.path.isfile(cluster_path):
         print('[fig] Sin resultados/4_clusterP.csv para fig_clustering.')
         return
 
     Path(out_dir).mkdir(exist_ok=True)
-    df = pd.read_csv('resultados/4_clusterP.csv')
+    df = pd.read_csv(cluster_path)
     df['phase_time'] = pd.to_datetime(df['phase_time'])
     df['sta'] = df['file_name'].str[:4]
 
@@ -206,7 +215,7 @@ def fig_clustering(volcano, out_dir='figs_bloque'):
 # Fig 4: Figura compuesta por evento (sismogramas + mapa + sección)
 # ──────────────────────────────────────────────────────────────────────────────
 def fig_event(nev, volcano, estaDfAll):
-    save_folder = f'evs/autoVT_{volcano}'
+    save_folder = volcano_dir(volcano, 'evs')
     year = nev.split('_')[1][:4]
     month = nev.split('_')[1][5:7]
 
